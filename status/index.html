@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0sEyb67LJjNQtlv2o9ODUcLkVQkpR6HKd7MxvlQi0wM='; style-src 'sha256-jLfyPoV4XfYvu30ZNnRDPEMQrmK4uQ+7OwmZB2jDcL0='; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<title>수집기 운영 현황</title><style>
+:root{--navy:#1b3a6b;--ink:#111827;--ink2:#374151;--mut:#4b5563;--line:#e5e7eb;--soft:#f3f4f6}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 -apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif}
+header{background:var(--navy);color:#fff;padding:18px 24px}header h1{margin:0;font-size:22px}header a{color:#fff}
+header .sub{margin:4px 0 0;opacity:.85;font-size:13px}main{max-width:1040px;margin:0 auto;padding:20px 24px 40px}
+h2{font-size:17px;margin:28px 0 10px;color:var(--navy)}h3{font-size:15px;margin:0 0 8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff}
+.card .k{font-size:12px;color:var(--mut)}.card .v{font-size:24px;font-weight:700;margin-top:2px}.card .s{font-size:12px;color:var(--mut)}.card .v16{font-size:16px}.card .v18{font-size:18px}.badge.big{font-size:16px}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid}
+.ok{color:#166534;border-color:#86efac;background:#f0fdf4}.bad{color:#b91c1c;border-color:#fca5a5;background:#fef2f2}
+.warn{color:#9a3412;border-color:#fdba74;background:#fff1e6}.muted{color:var(--mut)}
+.badge.muted{border-color:var(--line);background:var(--soft)}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.step{flex:1 1 170px;border:1px solid #d6e0f0;border-radius:8px;padding:10px 12px;background:#eef3fb;min-width:150px}
+.step .id{font-size:12px;color:var(--navy);font-weight:700}.step .nm{font-weight:600;margin:2px 0 6px}
+.step .d{font-size:12px;color:var(--mut);margin-top:4px}
+.arrow{flex:0 0 28px;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:20px}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{margin:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px}.mini figcaption{font-size:13px;font-weight:600;color:var(--ink2)}
+.mini svg{width:100%;height:auto;display:block}.bar{fill:var(--navy)}.bar:hover{fill:#2f5ea8}.bar.part{fill:#fff1e6;stroke:#9a3412;stroke-width:1.5}
+.axis{stroke:#d1d5db;stroke-width:1}.tick{font-size:10px;fill:var(--mut);text-anchor:middle}.val{font-size:10px;fill:var(--ink2);text-anchor:middle}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}thead th{color:var(--mut);font-weight:600}.scroll{overflow-x:auto}
+.ev{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}.src{font-weight:400;font-size:12px;color:var(--mut);font-family:ui-monospace,Menlo,monospace}
+.note{font-size:12px;color:var(--mut);margin:6px 0 0}.facts{margin:4px 0;padding-left:18px}.publish{font-size:13px;color:var(--ink2);margin:8px 0 0}
+footer{max-width:1040px;margin:0 auto;padding:0 24px 30px;font-size:12px;color:var(--mut)}
+</style></head>
+<body>
+<header><h1>수집기 운영 현황</h1>
+<p class="sub">기업마당 공고를 매일 자동으로 수집·검사·게시합니다 · 페이지 생성 2026-12-05 07:00 · <a href="../">공고 검색 페이지로</a></p></header>
+<main>
+<h2>마지막 수집</h2><div class="cards">
+<div class="card"><div class="k">시각</div><div class="v v18">2026-12-05 07:00</div>
+<div class="s"><span class="ago" data-ts="2026-12-05T07:00:07+09:00"></span></div></div>
+<div class="card"><div class="k">결과</div><div class="v"><span class="badge big ok">성공</span></div><div class="s">배치 bizinfo-sched-20261205T070005</div></div>
+<div class="card"><div class="k">걸린 시간</div><div class="v">17.15초</div></div>
+<div class="card"><div class="k">수집 경로 · 쪽수</div><div class="v">API · 12쪽</div></div>
+</div>
+<h2>오늘 숫자</h2><p class="muted">기준 배치 bizinfo-sched-20261205T070005 · 기준일 2026-12-05</p>
+<div class="cards">
+<div class="card"><div class="k">건수 보존</div><div class="v v16">원본 1,133 → 정규화 1,133 + 제외 0 + 중복 0</div>
+<div class="s"><span class="badge ok">검사 통과</span></div></div>
+<div class="card"><div class="k">신규</div><div class="v">0</div><div class="s">비교 기준: 전날(12-04 14:50) 수동 배치</div></div>
+<div class="card"><div class="k">변경</div><div class="v">0</div></div>
+<div class="card"><div class="k">마감 임박(7일 이내)</div><div class="v">116</div></div>
+<div class="card"><div class="k">사라짐</div><div class="v">46</div><div class="s">목록에서 빠짐(마감으로 단정하지 않음)</div></div>
+</div>
+<h2>수집 단계 흐름</h2><div class="flow"><div class="step"><div class="id">S1</div><div class="nm">수집</div><span class="badge ok">완료</span><div class="d">16.16초</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="id">S3</div><div class="nm">건수 보존</div><span class="badge ok">완료</span><div class="d">0.17초</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="id">S4</div><div class="nm">변경 감지</div><span class="badge ok">완료</span><div class="d">0.22초</div></div><div class="arrow" aria-hidden="true">→</div><div class="step"><div class="id">S8</div><div class="nm">산출물 생성</div><span class="badge ok">완료</span><div class="d">0.61초</div></div></div><p class="note">마지막 수집 배치의 state.json 기준. S3은 정규화와 건수 보존을 함께 봅니다.</p><p class="publish">이 페이지가 보인다면 게시 전 검사(키·연락처·외부 링크)를 통과해 게시된 것입니다.</p>
+<h2>최근 6회 추이</h2><div class="minis"><figure class="mini"><figcaption>전체 건수</figcaption><svg viewBox="0 0 300 132" role="img" aria-label="전체 건수 최근 6회"><line x1="4" y1="98" x2="296" y2="98" class="axis"/><rect x="14.3" y="16.7" width="28.0" height="81.3" rx="2" class="bar"><title>12-03 01:28 · 전체 건수 1,158</title></rect><text x="28.3" y="112" class="tick">12-03</text><text x="28.3" y="125" class="tick">01:28</text><rect x="63.0" y="16.7" width="28.0" height="81.3" rx="2" class="bar"><title>12-03 01:32 · 전체 건수 1,158</title></rect><text x="77.0" y="112" class="tick">12-03</text><text x="77.0" y="125" class="tick">01:32</text><rect x="111.7" y="16.7" width="28.0" height="81.3" rx="2" class="bar"><title>12-03 05:07 · 전체 건수 1,158</title></rect><text x="125.7" y="112" class="tick">12-03</text><text x="125.7" y="125" class="tick">05:07</text><rect x="160.3" y="16.7" width="28.0" height="81.3" rx="2" class="bar"><title>12-03 07:00 · 전체 건수 1,158</title></rect><text x="174.3" y="112" class="tick">12-03</text><text x="174.3" y="125" class="tick">07:00</text><rect x="209.0" y="16.0" width="28.0" height="82.0" rx="2" class="bar"><title>12-04 07:00 · 전체 건수 1,168</title></rect><text x="223.0" y="12.0" class="val">1,168</text><text x="223.0" y="112" class="tick">12-04</text><text x="223.0" y="125" class="tick">07:00</text><rect x="257.7" y="18.5" width="28.0" height="79.5" rx="2" class="bar"><title>12-05 07:00 · 전체 건수 1,133</title></rect><text x="271.7" y="14.5" class="val">1,133</text><text x="271.7" y="112" class="tick">12-05</text><text x="271.7" y="125" class="tick">07:00</text></svg></figure><figure class="mini"><figcaption>신규</figcaption><svg viewBox="0 0 300 132" role="img" aria-label="신규 최근 6회"><line x1="4" y1="98" x2="296" y2="98" class="axis"/><text x="28.3" y="94" class="val muted">–</text><text x="28.3" y="112" class="tick">12-03</text><text x="28.3" y="125" class="tick">01:28</text><rect x="63.0" y="97.0" width="28.0" height="1.0" rx="2" class="bar"><title>12-03 01:32 · 신규 0</title></rect><text x="77.0" y="112" class="tick">12-03</text><text x="77.0" y="125" class="tick">01:32</text><text x="125.7" y="94" class="val muted">–</text><text x="125.7" y="112" class="tick">12-03</text><text x="125.7" y="125" class="tick">05:07</text><rect x="160.3" y="97.0" width="28.0" height="1.0" rx="2" class="bar"><title>12-03 07:00 · 신규 0</title></rect><text x="174.3" y="112" class="tick">12-03</text><text x="174.3" y="125" class="tick">07:00</text><rect x="209.0" y="16.0" width="28.0" height="82.0" rx="2" class="bar"><title>12-04 07:00 · 신규 19</title></rect><text x="223.0" y="12.0" class="val">19</text><text x="223.0" y="112" class="tick">12-04</text><text x="223.0" y="125" class="tick">07:00</text><rect x="257.7" y="97.0" width="28.0" height="1.0" rx="2" class="bar"><title>12-05 07:00 · 신규 0</title></rect><text x="271.7" y="93.0" class="val">0</text><text x="271.7" y="112" class="tick">12-05</text><text x="271.7" y="125" class="tick">07:00</text></svg></figure><figure class="mini"><figcaption>마감 임박</figcaption><svg viewBox="0 0 300 132" role="img" aria-label="마감 임박 최근 6회"><line x1="4" y1="98" x2="296" y2="98" class="axis"/><rect x="14.3" y="42.5" width="28.0" height="55.5" rx="2" class="bar"><title>12-03 01:28 · 마감 임박 107</title></rect><text x="28.3" y="112" class="tick">12-03</text><text x="28.3" y="125" class="tick">01:28</text><rect x="63.0" y="42.5" width="28.0" height="55.5" rx="2" class="bar"><title>12-03 01:32 · 마감 임박 107</title></rect><text x="77.0" y="112" class="tick">12-03</text><text x="77.0" y="125" class="tick">01:32</text><rect x="111.7" y="42.5" width="28.0" height="55.5" rx="2" class="bar"><title>12-03 05:07 · 마감 임박 107</title></rect><text x="125.7" y="112" class="tick">12-03</text><text x="125.7" y="125" class="tick">05:07</text><rect x="160.3" y="42.5" width="28.0" height="55.5" rx="2" class="bar"><title>12-03 07:00 · 마감 임박 107</title></rect><text x="174.3" y="112" class="tick">12-03</text><text x="174.3" y="125" class="tick">07:00</text><rect x="209.0" y="16.0" width="28.0" height="82.0" rx="2" class="bar"><title>12-04 07:00 · 마감 임박 158</title></rect><text x="223.0" y="12.0" class="val">158</text><text x="223.0" y="112" class="tick">12-04</text><text x="223.0" y="125" class="tick">07:00</text><rect x="257.7" y="37.8" width="28.0" height="60.2" rx="2" class="bar"><title>12-05 07:00 · 마감 임박 116</title></rect><text x="271.7" y="33.8" class="val">116</text><text x="271.7" y="112" class="tick">12-05</text><text x="271.7" y="125" class="tick">07:00</text></svg></figure></div><p class="note">차트마다 축이 다릅니다. 신규는 판단 가능한 회차만 표시합니다. 실패·미완료 회차는 막대 없이 '–', 부분 수집 회차는 테두리만 있는 주황 막대입니다.</p><div class="scroll"><table><thead><tr><th>수집 시각</th><th>결과</th><th>원본</th><th>정규화</th><th>신규</th><th>마감 임박</th><th>사라짐</th><th>걸린 시간</th></tr></thead><tbody><tr><td>2026-12-05 07:00</td><td><span class="badge ok">성공</span></td><td>1,133</td><td>1,133</td><td>0</td><td>116</td><td>46</td><td>17.15초</td></tr><tr><td>2026-12-04 07:00</td><td><span class="badge ok">성공</span></td><td>1,168</td><td>1,168</td><td>19</td><td>158</td><td>9</td><td>16.55초</td></tr><tr><td>2026-12-03 07:00</td><td><span class="badge ok">성공</span></td><td>1,158</td><td>1,158</td><td>0</td><td>107</td><td>0</td><td>15.09초</td></tr><tr><td>2026-12-03 05:07</td><td><span class="badge ok">성공</span></td><td>1,158</td><td>1,158</td><td>판단 불가</td><td>107</td><td>0</td><td>16.08초</td></tr><tr><td>2026-12-03 01:32</td><td><span class="badge ok">성공</span></td><td>1,158</td><td>1,158</td><td>0</td><td>107</td><td>0</td><td>16.19초</td></tr><tr><td>2026-12-03 01:28</td><td><span class="badge ok">성공</span></td><td>1,158</td><td>1,158</td><td>판단 불가</td><td>107</td><td>12</td><td>15.47초</td></tr></tbody></table></div>
+<h2>검증 기록</h2>
+<p class="muted">저장소에 커밋된 실험 결과 파일에서 생성했습니다. 각 제목 옆이 근거 파일입니다.</p>
+<section class="ev"><h3>단일 vs 멀티 에이전트 판정 실험 <span class="src">exp-SM-20261202T151537/score.json</span></h3>
+<div class="scroll"><table><thead><tr><th></th><th>공고 정확도</th><th>판정한 쌍만</th><th>미판정</th><th>거짓 적격</th><th>비용</th><th>시간</th></tr></thead><tbody><tr><th>단일(S)</th><td>29/30</td><td>29/29</td><td>1</td><td>0</td><td>$0.0345</td><td>142.5초</td></tr><tr><th>멀티(M)</th><td>20/30</td><td>20/20</td><td>10</td><td>0</td><td>$0.6604</td><td>383.0초</td></tr></tbody></table></div>
+<p class="note">정확도 차이는 모두 미판정에서 나왔습니다. 멀티의 미판정 10건은 실행 셀 1개 실패 때문이며, 판정 품질이 다르다고 볼 근거는 아닙니다. 합성 기업 3 × 합성 공고 10, 조건별 1회라 일반화할 수 없습니다.</p></section><section class="ev"><h3>Reviewer 심은 오류 검출 점검 <span class="src">pipeline-real-20261202T200946/result.json</span></h3>
+<ul class="facts"><li>심은 오류 <b>2건 중 2건</b> 검출</li><li>대조군 2건 중 1건 오탐</li>
+<li>사후 검증(코드)이 먼저 막은 것 5건 — 검출 수에 더하지 않음</li><li>비용 $0.0277 · 68.05초</li></ul>
+<p class="note">심은 오류 2건·대조군 2건의 1회 점검입니다. 비율이 아니라 건수로 적습니다. 근거 날조 유형은 시험하지 않았습니다.</p></section><section class="ev"><h3>LLM 웹검색 에이전트 vs 기업마당 API 수집기 <span class="src">crawl-20261204T153251/score.json</span></h3>
+<div class="scroll"><table><thead><tr><th></th><th>찾은 공고</th><th>시간</th><th>비용</th></tr></thead><tbody><tr><th>웹검색 에이전트 1회차</th><td>7건</td><td>37초</td><td>$0.17</td></tr><tr><th>웹검색 에이전트 2회차</th><td>1건</td><td>38초</td><td>$0.27</td></tr>
+<tr><th>API 수집기 + 규칙</th><td>전체 1,168건 · 후보 179건(상+중)</td><td>17초</td><td>$0.00</td></tr></tbody></table></div>
+<p class="note">같은 기업 조건에서 에이전트는 회차마다 1~7건을 찾았고 두 회차의 겹침(Jaccard)은 0.0입니다. API 후보는 규칙 정렬 결과이며 자격이 확인된 공고 수가 아닙니다. 에이전트가 찾은 공고는 사람 확인 전입니다. 에이전트는 기업마당에 없는 기관의 사업도 찾았습니다.</p></section>
+</main>
+<footer>자동 수집 배치만 표시합니다(수동·시험 실행 제외). 경로·키·요청 내용·원문은 싣지 않습니다. 자격 판정이나 추천을 하지 않습니다.</footer>
+<script>
+(function () {
+  "use strict";
+  var els = document.querySelectorAll(".ago[data-ts]");
+  function show() {
+    for (var i = 0; i < els.length; i++) {
+      var t = Date.parse(els[i].getAttribute("data-ts"));
+      if (isNaN(t)) { els[i].textContent = ""; continue; }
+      var m = Math.floor((Date.now() - t) / 60000);
+      var txt = m < 0 ? "" : m < 1 ? "방금 전" : m < 60 ? m + "분 전" :
+        m < 1440 ? Math.floor(m / 60) + "시간 " + (m % 60) + "분 전" : Math.floor(m / 1440) + "일 전";
+      els[i].textContent = txt;
+    }
+  }
+  show();
+  setInterval(show, 60000);
+})();
+
+</script>
+</body></html>
