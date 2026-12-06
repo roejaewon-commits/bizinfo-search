@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ft3kpo4nSBA6FkmjbL1phDjVlojv2yEi8Vbe3Iz/lJI='; style-src 'sha256-P7zH8Iq2sXmVlIxmXAEEx/7JlUh4eyJD+m31BUG6Y/4='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MW7aGgr18ony3ZjKGtB4hI7N+gVg5fMQ+FbopezR8O0='; style-src 'sha256-v4fInTIIi98l7Eac9PXV5NhG1WtSV5bmydiFHemOaqg='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>지원사업 공고 찾기</title><style>
 :root{--navy:#1b3a6b;--navy2:#10264a;--fg:#1f2937;--sub:#4b5563;--line:#e5e7eb;--line2:#d1d5db;--soon:#9a3412;--soonbg:#fff1e6;
 --red:#b91c1c;--hibg:#e8f0fb;--gray:#f3f4f6;--gray-fg:#374151;--sel:#eef3fb;color-scheme:light}
@@ -8,7 +8,7 @@
 body{margin:0;background:#fff;color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;overflow-wrap:anywhere}
 a{color:var(--navy)}a:hover{color:var(--navy2)}
 :focus-visible{outline:3px solid #b45309;outline-offset:2px}
-.top{background:var(--navy);color:#fff}
+.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
 .top .in{max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .top h1{font-size:22px;margin:0;letter-spacing:-.3px}.top p{margin:2px 0 0;font-size:13px;color:#d6e0f0}
 .top a{color:#fff;font-weight:600;display:inline-block;padding:12px 0;margin:-12px 0}.top a:hover{color:#d6e0f0}
@@ -41,7 +41,23 @@ details.more>summary{min-height:44px;display:flex;align-items:center;color:var(-
 .checks label{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px}.checks input{width:20px;height:20px}
 .qhint{margin:-12px 0 0}.privacy{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--sub)}.small{font-size:13px;color:var(--sub)}
 main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
-.head{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.head{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;position:sticky;top:var(--toph,76px);z-index:10;
+background:#fff;padding:10px 0;border-bottom:1px solid var(--line)}
+.selbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}#selcount{font-size:14px;font-weight:700;color:var(--navy);margin-right:4px}
+.selbar button,.pager button{min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
+.selbar button:disabled,.pager button:disabled{cursor:not-allowed;color:#9ca3af;background:var(--gray)}
+#bpdf:not(:disabled),#bxlsx:not(:disabled){border-color:var(--navy);color:var(--navy);font-weight:700}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px 0}
+.pager button{min-width:44px}.pager button[aria-current="page"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.pager .gap{min-width:24px;text-align:center;color:var(--sub)}
+.ctop{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--navy);cursor:pointer}
+.pick input{width:22px;height:22px;margin:0}
+.hint{margin:8px 0 0;font-size:13px;line-height:1.5;color:var(--gray-fg);background:var(--gray);border-radius:6px;padding:8px 10px}
+#print{display:none}
+@media print{body.printing>*:not(#print){display:none!important}body.printing #print{display:block;font-size:10pt;color:#000}
+#print h1{font-size:15pt;margin:0 0 6pt}#print .pn{margin:0 0 3pt;font-size:9pt}
+#print table{width:100%;border-collapse:collapse;margin-top:8pt}#print th,#print td{border:1px solid #999;padding:3pt 4pt;text-align:left;vertical-align:top;font-size:8.5pt}
+#print th{background:#e8edf5}#print tr{break-inside:avoid}@page{size:A4 landscape;margin:12mm}}
 #count{font-size:18px;font-weight:700;margin:0}.sort{display:flex;gap:8px}
 .sort button,#more{min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:8px;background:#fff;font:inherit;font-size:14px;color:var(--fg);cursor:pointer}
 .sort button[aria-pressed="true"]{border-color:var(--navy);background:var(--sel);color:var(--navy);font-weight:700}
@@ -61,12 +77,12 @@ main{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
 footer{border-top:1px solid var(--line);padding-top:16px;font-size:12px;line-height:1.7;color:var(--sub)}footer p{margin:0}
 @media (max-width:760px){.wrap{padding:16px;gap:14px}.top .in{padding:14px 16px}.top h1{font-size:19px}
 .quick{gap:8px}.quick button{padding:10px}.quick .k{font-size:12px}.quick .n{font-size:22px}.quick .n small{font-size:13px}.quick .note{font-size:11px}
-aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.card{padding:14px 16px}.card h3{font-size:17px}}
+aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.head{position:static}.card{padding:14px 16px}.card h3{font-size:17px}}
 </style></head>
 <body>
-<header class="top"><div class="in">
+<header id="top" class="top"><div class="in">
 <div><h1>지원사업 공고 찾기</h1><p>기업마당 공식 데이터 · 매일 아침 7시 갱신 · <a href="./status/">운영 현황</a></p></div>
-<p><time datetime="2026-12-05T07:00:07+09:00">12월 5일 07:00</time> 수집 · 기준일 2026-12-05 · 1,133건</p>
+<p><time datetime="2026-12-07T00:32:28+09:00">12월 7일 00:32</time> 수집 · 기준일 2026-12-07 · 1,124건</p>
 </div></header>
 <div class="wrap">
 <p id="stale" class="dry" role="status" hidden></p>
@@ -79,6 +95,7 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.card{padding:14px 16
 <div class="cols">
 <aside aria-label="우리 회사 조건과 목록 거르기"><details id="side" open><summary>우리 회사 조건</summary>
 <form id="f" autocomplete="off">
+<p class="hint">입력하면 바로 관련도를 다시 계산합니다(검색 버튼 없음). 관련도순일 때 순서가 바뀌며, 공고를 목록에서 빼지는 않습니다.</p>
 <div class="fld"><label for="sido">소재지</label><select id="sido"><option value="">선택 안 함</option><option value="서울">서울</option><option value="부산">부산</option><option value="대구">대구</option><option value="인천">인천</option><option value="광주">광주</option><option value="대전">대전</option><option value="울산">울산</option><option value="세종">세종</option><option value="경기">경기</option><option value="강원">강원</option><option value="충북">충북</option><option value="충남">충남</option><option value="전북">전북</option><option value="전남">전남</option><option value="경북">경북</option><option value="경남">경남</option><option value="제주">제주</option></select></div>
 <div class="fld"><label for="industry">업종</label><input id="industry" placeholder="예: 식품 제조"></div>
 <div class="fld"><span class="lab" id="needlab">필요한 지원</span><div class="chips" role="group" aria-labelledby="needlab"><label class="chip"><input type="checkbox" name="need" value="금융"><span>금융</span></label><label class="chip"><input type="checkbox" name="need" value="기술"><span>기술</span></label><label class="chip"><input type="checkbox" name="need" value="인력"><span>인력</span></label><label class="chip"><input type="checkbox" name="need" value="수출"><span>수출</span></label><label class="chip"><input type="checkbox" name="need" value="내수"><span>내수</span></label><label class="chip"><input type="checkbox" name="need" value="창업"><span>창업</span></label><label class="chip"><input type="checkbox" name="need" value="경영"><span>경영</span></label><label class="chip"><input type="checkbox" name="need" value="기타"><span>기타</span></label></div></div>
@@ -88,8 +105,11 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.card{padding:14px 16
 <div class="fld"><label for="form">기업 형태</label><select id="form"><option value="">선택 안 함</option><option>예비창업</option><option>소상공인</option><option>중소기업</option><option>기타</option></select></div>
 <div class="fld"><label for="kw">수요 키워드(쉼표로 구분)</label><input id="kw" placeholder="예: 수출, 마케팅"></div>
 </details>
+<div class="checks"><label><input id="frel" type="checkbox" disabled>관련도 높음·보통만 보기</label></div>
+<p id="relnote" class="small" aria-live="polite">우리 회사 조건을 입력하면 쓸 수 있습니다.</p>
 <p class="privacy">입력하신 기업 정보는 이 브라우저 안에서만 쓰이며 어디로도 전송·저장되지 않습니다.</p>
 <details class="more"><summary>목록 거르기 (모집상태·마감일·분야·검색어)</summary>
+<p class="hint">여기 조건에 맞지 않는 공고는 목록에서 빠지고 건수가 줄어듭니다.</p>
 <div class="fld"><label for="fstatus">모집상태</label><select id="fstatus"><option value="">전체</option><option value="모집 중">모집 중</option><option value="모집 예정">모집 예정</option><option value="상시·확인 필요">상시·확인 필요</option><option value="마감">마감</option></select></div>
 <div class="fld"><label for="fdays">마감 N일 이내(기준일부터)</label><input id="fdays" type="number" min="0" max="365" inputmode="numeric"></div>
 <div class="fld"><label for="ffield">분야</label><select id="ffield"><option value="">전체</option><option value="금융">금융</option><option value="기술">기술</option><option value="인력">인력</option><option value="수출">수출</option><option value="내수">내수</option><option value="창업">창업</option><option value="경영">경영</option><option value="기타">기타</option></select></div>
@@ -98,12 +118,15 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.card{padding:14px 16
 <span id="newnote" class="small" hidden></span>
 </details>
 </form></details></aside>
-<main>
-<div class="head"><p id="count" aria-live="polite">불러오는 중…</p>
-<div class="sort" role="group" aria-label="정렬"><button id="sortrel" type="button" aria-pressed="true">관련도순</button><button id="sortdl" type="button" aria-pressed="false">마감 빠른순</button></div></div>
+<main id="results">
+<div id="rhead" class="head"><p id="count" aria-live="polite" tabindex="-1">불러오는 중…</p>
+<div class="sort" role="group" aria-label="정렬"><button id="sortrel" type="button" aria-pressed="true">관련도순</button><button id="sortdl" type="button" aria-pressed="false">마감 빠른순</button></div>
+<div class="selbar" role="group" aria-label="선택한 공고 내보내기"><span id="selcount">선택 0건</span>
+<button id="bpage" type="button">이 쪽 모두 선택</button><button id="bpdf" type="button" disabled>선택 공고 PDF</button>
+<button id="bxlsx" type="button" disabled>선택 공고 Excel</button><button id="bclear" type="button" disabled>선택 해제</button></div></div>
 <p class="guide">관련도는 키워드 일치 정도입니다. 신청 자격은 판정하지 않으니 공고 원문을 꼭 확인하세요.</p>
 <div id="list"></div>
-<p><button id="more" type="button" hidden>더 보기</button></p>
+<nav id="pager" class="pager" aria-label="쪽 이동" hidden></nav>
 </main>
 </div>
 <footer>
@@ -112,6 +135,7 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.card{padding:14px 16
 <p>지원금액은 공고 요약의 표기를 그대로 옮긴 것이며 총사업비일 수 있습니다.</p>
 </footer>
 </div>
+<div id="print" aria-hidden="true"></div>
 <script>
 /* 기업마당 공고 공개 검색 페이지 규칙·화면(PM-043A).
  * 정렬 규칙은 src/collect/bizinfo.py score()·score_public()·rank_public()과 같다(공용 시험 벡터 tests/fixtures/public_site/vectors.json).
@@ -358,11 +382,140 @@ var BM = (function () {
     return (label || "조건에 맞는 ") + fmt(n) + "건 · 전체 " + fmt(total) + "건";
   }
 
+  /* 쪽 번호(PM-064A): 1부터. 처음·끝·현재 앞뒤 1쪽을 보이고 사이는 "…" */
+  function pageCount(n, per) { return Math.max(1, Math.ceil(n / per)); }
+  function pageItems(n, per, cur) {
+    var last = pageCount(n, per), out = [], prev = 0;
+    cur = Math.min(Math.max(1, cur), last);
+    for (var i = 1; i <= last; i++) {
+      if (i === 1 || i === last || Math.abs(i - cur) <= 1 || (cur <= 3 && i <= 4) || (cur >= last - 2 && i >= last - 3)) {
+        if (prev && i - prev > 1) out.push("…");
+        out.push(i); prev = i;
+      }
+    }
+    return out;
+  }
+
+  /* 관련도 높음(상)·보통(중) 건수 */
+  function relCounts(scored) {
+    var hi = 0, mid = 0;
+    scored.forEach(function (t) { if (t[1].grade === "상") hi++; else if (t[1].grade === "중") mid++; });
+    return { hi: hi, mid: mid };
+  }
+
+  /* 선택 공고 내보내기 표(PDF·Excel 공용). 관련도는 기업 조건을 넣었을 때만 */
+  var EXPORT_HEAD = ["번호", "사업명", "소관·수행기관", "분야", "지역", "모집상태", "신청기간", "마감", "지원금액", "관련도", "기업마당 원문"];
+  function exportRows(items, empty, ref) {
+    return [EXPORT_HEAD].concat(items.map(function (t, i) {
+      var p = t[0], s = t[1] || {};
+      var org = p.org_jurisdiction && p.org_executing && p.org_jurisdiction !== p.org_executing ?
+        p.org_jurisdiction + " / " + p.org_executing : (p.org_jurisdiction || p.org_executing || "");
+      var period = p.period_start || p.period_end ? (p.period_start || "?") + " ~ " + (p.period_end || "?") : (p.period_raw || "");
+      return [String(i + 1), p.program_name || "", org, p.field || "", (p.regions || []).join("·") || "지역 표시 없음", p.status || "",
+              period, deadline(p, ref).text, p.amount || "", empty ? "" : relLabel(s.grade), p.detail_url || ""];
+    }));
+  }
+
+  /* 최소 .xlsx 작성(외부 라이브러리 없음): 무압축 ZIP + 문자열 셀(inlineStr, 수식으로 읽히지 않음) */
+  var CRC = null;
+  function crc32(b) {
+    if (!CRC) { CRC = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; CRC.push(c >>> 0); } }
+    var x = -1;
+    for (var i = 0; i < b.length; i++) x = (x >>> 8) ^ CRC[(x ^ b[i]) & 255];
+    return (x ^ -1) >>> 0;
+  }
+  function xmlEsc(s) {
+    return String(s).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,
+                             function (m) { return m.length === 2 ? m : ""; })   /* XML 1.0에 못 쓰는 문자·짝 없는 서로게이트 제거 */
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function colName(i) { var s = ""; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
+  /* linkCol: 그 열의 기업마당 공고 주소(https://www.bizinfo.go.kr/…)만 클릭 가능한 하이퍼링크로(PM-064B) */
+  var LINK_OK = /^https:\/\/www\.bizinfo\.go\.kr\/[A-Za-z0-9\/._~%?=&;:+,-]*$/;
+  function sheetLinks(rows, linkCol) {
+    var out = [];
+    if (linkCol === undefined || linkCol === null) return out;
+    rows.forEach(function (r, ri) { if (ri > 0 && LINK_OK.test(r[linkCol] || "")) out.push([colName(linkCol) + (ri + 1), r[linkCol]]); });
+    return out;
+  }
+  function sheetXml(rows, links) {
+    var ns = "http" + "://schemas.openxmlformats.org/", isLink = {};
+    links.forEach(function (l) { isLink[l[0]] = 1; });
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="' + ns + 'spreadsheetml/2006/main" xmlns:r="' + ns +
+      'officeDocument/2006/relationships"><sheetData>' +
+      rows.map(function (r, ri) {
+        return '<row r="' + (ri + 1) + '">' + r.map(function (v, ci) {
+          var ref = colName(ci) + (ri + 1);
+          return '<c r="' + ref + '" t="inlineStr"' + (ri === 0 ? ' s="1"' : (isLink[ref] ? ' s="2"' : "")) + '><is><t xml:space="preserve">' + xmlEsc(v) + "</t></is></c>";
+        }).join("") + "</row>";
+      }).join("") + "</sheetData>" +
+      (links.length ? "<hyperlinks>" + links.map(function (l, i) { return '<hyperlink ref="' + l[0] + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + "</hyperlinks>" : "") +
+      "</worksheet>";
+  }
+  function sheetRels(links) {
+    var R = "http" + "://schemas.openxmlformats.org/";
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + R + 'package/2006/relationships">' +
+      links.map(function (l, i) {
+        return '<Relationship Id="rId' + (i + 1) + '" Type="' + R + 'officeDocument/2006/relationships/hyperlink" Target="' + xmlEsc(l[1]) + '" TargetMode="External"/>';
+      }).join("") + "</Relationships>";
+  }
+  function zip(files, enc) {
+    var parts = [], cen = [], off = 0;
+    function u16(v) { return [v & 255, (v >>> 8) & 255]; }
+    function u32(v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; }
+    files.forEach(function (f) {
+      var name = enc(f[0]), data = enc(f[1]), crc = crc32(data);
+      var common = [].concat(u16(20), u16(0x0800), u16(0), u16(0), u16(0x21), u32(crc), u32(data.length), u32(data.length), u16(name.length), u16(0));
+      var loc = [].concat(u32(0x04034b50), common);
+      parts.push(loc, name, data);
+      cen.push([].concat(u32(0x02014b50), u16(20), common, u16(0), u16(0), u16(0), u32(0), u32(off)), name);
+      off += loc.length + name.length + data.length;
+    });
+    var csize = cen.reduce(function (a, x) { return a + x.length; }, 0);
+    var end = [].concat(u32(0x06054b50), u16(0), u16(0), u16(files.length), u16(files.length), u32(csize), u32(off), u16(0));
+    var all = parts.concat(cen, [end]), total = all.reduce(function (a, x) { return a + x.length; }, 0);
+    var out = new Uint8Array(total), pos = 0;
+    all.forEach(function (x) { out.set(x, pos); pos += x.length; });
+    return out;
+  }
+  function xlsxBytes(sheets, enc) {
+    var R = "http" + "://schemas.openxmlformats.org/", rel = R + "officeDocument/2006/relationships";
+    var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="' + R + 'package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      sheets.map(function (_s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join("") + "</Types>";
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + R + 'package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="' + rel + '/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var wb = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="' + R + 'spreadsheetml/2006/main" xmlns:r="' + rel + '"><sheets>' +
+      sheets.map(function (s, i) { return '<sheet name="' + xmlEsc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join("") + "</sheets></workbook>";
+    var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="' + R + 'package/2006/relationships">' +
+      sheets.map(function (_s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + rel + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join("") +
+      '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + rel + '/styles" Target="styles.xml"/></Relationships>';
+    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><' + 'styleSheet xmlns="' + R + 'spreadsheetml/2006/main">' +
+      '<fonts count="3"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font>' +
+      '<font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/></font></fonts>' +
+      '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+      '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    var files = [["[Content_Types].xml", ct], ["_rels/.rels", rootRels], ["xl/workbook.xml", wb], ["xl/_rels/workbook.xml.rels", wbRels], ["xl/styles.xml", styles]];
+    sheets.forEach(function (s, i) {
+      var links = sheetLinks(s.rows, s.linkCol);
+      files.push(["xl/worksheets/sheet" + (i + 1) + ".xml", sheetXml(s.rows, links)]);
+      if (links.length) files.push(["xl/worksheets/_rels/sheet" + (i + 1) + ".xml.rels", sheetRels(links)]);
+    });
+    return zip(files, enc);
+  }
+
   return { changeBadge: changeBadge, passesFlags: passesFlags, newState: newState, SIDO: SIDO, STOP: STOP, STATUS_ORDER: STATUS_ORDER, FORM_TARGET: FORM_TARGET, AGE_LIMIT: AGE_LIMIT.source,
            tokens: tokens, sidoOf: sidoOf, score: score, scorePublic: scorePublic, rankPublic: rankPublic,
            rankScored: rankScored, ageNote: ageNote, daysLeft: daysLeft, deadline: deadline, sortDeadline: sortDeadline,
            relLabel: relLabel, profileEmpty: profileEmpty, quickCounts: quickCounts, quickFlags: quickFlags,
-           quickPressed: quickPressed, headText: headText,
+           quickPressed: quickPressed, headText: headText, pageCount: pageCount, pageItems: pageItems, relCounts: relCounts,
+           EXPORT_HEAD: EXPORT_HEAD, exportRows: exportRows, xlsxBytes: xlsxBytes, crc32: crc32,
            kstToday: kstToday, refDate: refDate, staleDays: staleDays, soonAt: soonAt, fmt: fmt, REGION_MISMATCH: REGION_MISMATCH };
 })();
 
@@ -370,7 +523,7 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = BM;                                     /* node 시험용 */
 } else {
   (function () {
-    var DATA = null, VIEW = [], SHOWN = 0, PAGE = 100, SORT = "relevance", EMPTY = true, REF = "";
+    var DATA = null, VIEW = [], CUR = 1, PER = 15, SORT = "relevance", EMPTY = true, REF = "", SEL = Object.create(null), SELN = 0, BYID = Object.create(null);
     var $ = function (id) { return document.getElementById(id); };
     var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
     function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
@@ -420,10 +573,12 @@ if (typeof module !== "undefined" && module.exports) {
       if (s.age_note) warn.push(s.age_note);
       var meta = [org, p.field, p.regions.length ? p.regions.join("·") : "지역 표시 없음", p.target,
                   period ? "신청기간 " + period : ""].filter(function (x) { return x; });
-      return '<article class="card"><div class="badges">' +
+      var on = SEL[p.pblanc_id] ? " checked" : "";
+      return '<article class="card"><div class="ctop"><label class="pick"><input type="checkbox" class="pickbox" data-id="' + esc(p.pblanc_id) + '" aria-label="' + esc("선택: " + p.program_name) + '"' + on +
+        '><span>선택</span></label><div class="badges">' +
         (ch ? badge(ch === "신규" ? "b-new" : "b-chg", ch) : "") + badge(dl.cls, dl.text) +
         (p.status === "모집 예정" ? badge("b-gray", "모집 예정") : "") +
-        (EMPTY ? "" : badge("b-" + s.grade, "관련도 " + BM.relLabel(s.grade))) + "</div>" +
+        (EMPTY ? "" : badge("b-" + s.grade, "관련도 " + BM.relLabel(s.grade))) + "</div></div>" +
         '<h3 class="title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.program_name) + "</a>"
                                      : esc(p.program_name)) + "</h3>" +
         '<p class="meta">' + meta.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</p>" +
@@ -434,14 +589,94 @@ if (typeof module !== "undefined" && module.exports) {
         "</article>";
     }
 
-    function draw(more) {
-      var list = $("list");
-      if (!more) { SHOWN = 0; list.innerHTML = ""; }
-      var next = VIEW.slice(SHOWN, SHOWN + PAGE);
-      list.insertAdjacentHTML("beforeend", next.map(card).join(""));
-      SHOWN += next.length;
-      $("more").hidden = SHOWN >= VIEW.length;
-      $("count").textContent = BM.headText(VIEW.length, DATA.programs.length, EMPTY, SORT);
+    function pagerHtml() {
+      var last = BM.pageCount(VIEW.length, PER);
+      if (VIEW.length <= PER) return "";
+      function b(p, label, dis, cur) {
+        return '<button type="button" data-p="' + p + '"' + (dis ? " disabled" : "") + (cur ? ' aria-current="page"' : "") +
+          (label === "‹ 이전" || label === "다음 ›" ? "" : ' aria-label="' + p + '쪽"') + ">" + label + "</button>";
+      }
+      return b(CUR - 1, "‹ 이전", CUR <= 1) + BM.pageItems(VIEW.length, PER, CUR).map(function (x) {
+        return x === "…" ? '<span class="gap">…</span>' : b(x, String(x), false, x === CUR);
+      }).join("") + b(CUR + 1, "다음 ›", CUR >= last);
+    }
+
+    function draw() {
+      var last = BM.pageCount(VIEW.length, PER);
+      if (CUR > last) CUR = last;
+      $("list").innerHTML = VIEW.slice((CUR - 1) * PER, CUR * PER).map(card).join("");
+      $("pager").innerHTML = pagerHtml();
+      $("pager").hidden = VIEW.length <= PER;
+      $("count").textContent = BM.headText(VIEW.length, DATA.programs.length, EMPTY, SORT) +
+        (VIEW.length > PER ? " · " + CUR + "/" + last + "쪽" : "");
+      selBar();
+    }
+
+    function toTop() {                                     /* 쪽을 넘기면 목록 첫 공고가 고정 머리띠 바로 아래에 오게, 초점은 건수 줄로 */
+      if (typeof window === "undefined" || !window.scrollTo) return;
+      var off = 8;
+      [$("top"), $("rhead")].forEach(function (e) {
+        if (window.getComputedStyle(e).position === "sticky") off += e.offsetHeight;
+      });
+      window.scrollTo(0, Math.max(0, $("list").getBoundingClientRect().top + window.pageYOffset - off));
+      if ($("count").focus) $("count").focus({ preventScroll: true });
+    }
+
+    function goPage(p) {
+      var last = BM.pageCount(VIEW.length, PER);
+      p = parseInt(p, 10);
+      if (isNaN(p) || p < 1 || p > last || p === CUR) return;
+      CUR = p; draw(); toTop();
+    }
+
+    function selBar() {
+      var inView = 0;
+      if (SELN) VIEW.forEach(function (x) { if (SEL[x[0].pblanc_id]) inView++; });
+      $("selcount").textContent = "선택 " + BM.fmt(SELN) + "건" + (SELN > inView ? " (지금 목록 밖 " + BM.fmt(SELN - inView) + "건 포함)" : "");
+      $("bpdf").disabled = $("bxlsx").disabled = $("bclear").disabled = SELN === 0;
+    }
+
+    function selected() {                                  /* 선택한 공고(지금 정렬 순서, 거르기에서 빠진 것도 포함) */
+      var prof = profile(), seen = Object.create(null), out = [];
+      VIEW.forEach(function (t) { if (SEL[t[0].pblanc_id]) { out.push(t); seen[t[0].pblanc_id] = 1; } });
+      Object.keys(SEL).forEach(function (id) { if (!seen[id] && BYID[id]) out.push([BYID[id], BM.scorePublic(BYID[id], prof)]); });
+      return out;
+    }
+
+    function notices() {
+      return ["출처: 기업마당(www.bizinfo.go.kr) 공고 데이터 · 수집 " + DATA.collected_at + " · 기준일 " + REF,
+              "신청 자격은 판정하지 않았습니다. 공고 원문을 꼭 확인하세요.",
+              EMPTY ? "" : "관련도는 입력한 기업 조건과 공고 문구의 키워드 일치 정도입니다.",
+              "비영리 목적으로 만든 목록입니다. 지원금액은 공고 요약의 표기를 그대로 옮긴 것이며 총사업비일 수 있습니다."].filter(function (x) { return x; });
+    }
+
+    function exportPdf() {                                 /* 인쇄 창에서 'PDF로 저장' */
+      var rows = BM.exportRows(selected(), EMPTY, REF);
+      $("print").innerHTML = "<h1>지원사업 공고 선택 목록 (" + BM.fmt(rows.length - 1) + "건)</h1>" +
+        notices().map(function (x) { return '<p class="pn">' + esc(x) + "</p>"; }).join("") +
+        "<table><thead><tr>" + rows[0].map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rows.slice(1).map(function (r) { return "<tr>" + r.map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table>";
+      if (typeof window === "undefined" || !window.print) return;
+      document.body.classList.add("printing");
+      window.print();
+    }
+
+    function afterPrint() {                                 /* 일반 인쇄(Ctrl/Cmd+P)에는 내보내기 목록이 끼지 않게 */
+      if (!document.body || !document.body.classList) return;
+      document.body.classList.remove("printing");
+      $("print").innerHTML = "";
+    }
+
+    function exportXlsx() {
+      var rows = BM.exportRows(selected(), EMPTY, REF);
+      var bytes = BM.xlsxBytes([{ name: "공고", rows: rows, linkCol: BM.EXPORT_HEAD.length - 1 }, { name: "안내", rows: notices().map(function (x) { return [x]; }) }],
+                               function (s) { return new TextEncoder().encode(s); });
+      var url = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+      var a = document.createElement("a");
+      a.href = url; a.download = "지원사업_선택공고_" + REF + ".xlsx";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
     }
 
     function update() {
@@ -449,11 +684,17 @@ if (typeof module !== "undefined" && module.exports) {
       var prof = profile();
       EMPTY = BM.profileEmpty(prof);
       var scored = BM.rankScored(DATA.programs.filter(passes).map(function (p) { return [p, BM.scorePublic(p, prof)]; }));
+      var rc = BM.relCounts(scored);
+      $("frel").disabled = EMPTY;
+      $("relnote").textContent = EMPTY ? "우리 회사 조건을 입력하면 쓸 수 있습니다." :
+        "높음 " + BM.fmt(rc.hi) + "건 · 보통 " + BM.fmt(rc.mid) + "건";
+      if (!EMPTY && $("frel").checked) scored = scored.filter(function (t) { return t[1].grade === "상" || t[1].grade === "중"; });
       VIEW = SORT === "deadline" ? BM.sortDeadline(scored, REF) : scored;
+      CUR = 1;
       var q = BM.quickPressed(newOnly(), $("fsoon").checked === true);
       press("qnew", q === "new"); press("qsoon", q === "soon"); press("qall", q === "all");
       press("sortrel", SORT === "relevance"); press("sortdl", SORT === "deadline");
-      draw(false);
+      draw();
     }
 
     function quick(which) {
@@ -470,12 +711,36 @@ if (typeof module !== "undefined" && module.exports) {
     $("f").addEventListener("submit", function (e) { e.preventDefault(); });   /* 인라인 처리기 없음(CSP 해시) */
     $("f").addEventListener("input", later);
     $("f").addEventListener("change", later);
-    $("more").addEventListener("click", function () { draw(true); });
+    $("pager").addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("button") : null;
+      if (b && !b.disabled) goPage(b.getAttribute("data-p"));
+    });
+    $("list").addEventListener("change", function (e) {
+      var x = e.target;
+      if (!x || !x.classList || !x.classList.contains("pickbox")) return;
+      var id = x.getAttribute("data-id");
+      if (x.checked && !SEL[id]) { SEL[id] = 1; SELN++; } else if (!x.checked && SEL[id]) { delete SEL[id]; SELN--; }
+      selBar();
+    });
+    $("bpage").addEventListener("click", function () {
+      VIEW.slice((CUR - 1) * PER, CUR * PER).forEach(function (t) { if (!SEL[t[0].pblanc_id]) { SEL[t[0].pblanc_id] = 1; SELN++; } });
+      draw();
+    });
+    $("bclear").addEventListener("click", function () { SEL = Object.create(null); SELN = 0; draw(); });
+    $("bpdf").addEventListener("click", exportPdf);
+    $("bxlsx").addEventListener("click", exportXlsx);
+    if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("afterprint", afterPrint);
     $("qnew").addEventListener("click", function () { quick("new"); });
     $("qsoon").addEventListener("click", function () { quick("soon"); });
     $("qall").addEventListener("click", function () { quick("all"); });
     $("sortrel").addEventListener("click", function () { sortBy("relevance"); });
     $("sortdl").addEventListener("click", function () { sortBy("deadline"); });
+    function topH() {                                      /* 고정 머리띠 높이 → 목록 머리줄 고정 위치(CSSOM, 인라인 style 속성 아님) */
+      if (typeof document.documentElement === "undefined" || !document.documentElement.style) return;
+      document.documentElement.style.setProperty("--toph", $("top").offsetHeight + "px");
+    }
+    topH();
+    if (typeof window !== "undefined" && window.addEventListener) window.addEventListener("resize", topH);
     if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
       $("side").open = false;                              /* 휴대폰: 조건 입력은 접어 두고 결과부터 */
     }
@@ -496,7 +761,7 @@ if (typeof module !== "undefined" && module.exports) {
         $("qnewnote").hidden = !ns.disabled;
         $("nsoon").textContent = BM.fmt(c.soon);
         $("nall").textContent = BM.fmt(c.all);
-        DATA = d; update();
+        DATA = d; d.programs.forEach(function (p) { BYID[p.pblanc_id] = p; }); update();
       })
       .catch(function () { $("count").textContent = "공고 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."; });
   })();
