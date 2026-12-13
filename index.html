@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MW7aGgr18ony3ZjKGtB4hI7N+gVg5fMQ+FbopezR8O0='; style-src 'sha256-v4fInTIIi98l7Eac9PXV5NhG1WtSV5bmydiFHemOaqg='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/uMgxsNraXFsowNF5W+8XSFf0P7xZLwyZwYNwzY77uY='; style-src 'sha256-v4fInTIIi98l7Eac9PXV5NhG1WtSV5bmydiFHemOaqg='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>지원사업 공고 찾기</title><style>
 :root{--navy:#1b3a6b;--navy2:#10264a;--fg:#1f2937;--sub:#4b5563;--line:#e5e7eb;--line2:#d1d5db;--soon:#9a3412;--soonbg:#fff1e6;
 --red:#b91c1c;--hibg:#e8f0fb;--gray:#f3f4f6;--gray-fg:#374151;--sel:#eef3fb;color-scheme:light}
@@ -81,8 +81,8 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.head{position:static
 </style></head>
 <body>
 <header id="top" class="top"><div class="in">
-<div><h1>지원사업 공고 찾기</h1><p>기업마당 공식 데이터 · 매일 아침 7시 갱신 · <a href="./status/">운영 현황</a></p></div>
-<p><time datetime="2026-12-13T16:42:10+09:00">12월 13일 16:42</time> 수집 · 기준일 2026-12-13 · 1,056건</p>
+<div><h1>지원사업 공고 찾기</h1><p>기업마당·K-Startup·판판대로 공식 데이터 · 매일 아침 7시 갱신 · <a href="./status/">운영 현황</a></p></div>
+<p><time datetime="2026-12-13T18:55:34+09:00">12월 13일 18:55</time> 수집 · 기준일 2026-12-13 · 1,209건</p>
 </div></header>
 <div class="wrap">
 <p id="stale" class="dry" role="status" hidden></p>
@@ -130,7 +130,7 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.head{position:static
 </main>
 </div>
 <footer>
-<p>출처: 기업마당(bizinfo.go.kr) 정책정보 API · <a href="https://www.bizinfo.go.kr/" rel="noopener noreferrer">기업마당 바로가기</a></p>
+<p>출처: 기업마당(bizinfo.go.kr) 정책정보 API · 창업진흥원 K-Startup 사업공고 · 한국중소벤처기업유통원 판판대로 지원사업(공공데이터포털) · <a href="https://www.bizinfo.go.kr/" rel="noopener noreferrer">기업마당 바로가기</a> · <a href="https://www.k-startup.go.kr/" rel="noopener noreferrer">K-Startup 바로가기</a> · <a href="https://fanfandaero.kr/" rel="noopener noreferrer">판판대로 바로가기</a></p>
 <p>비영리 정보 제공 페이지입니다. 공고 내용의 저작권과 최종 정보는 기업마당과 각 주관기관에 있으며, 담당자 연락처 등 개인정보는 싣지 않습니다.</p>
 <p>지원금액은 공고 요약의 표기를 그대로 옮긴 것이며 총사업비일 수 있습니다.</p>
 </footer>
@@ -404,7 +404,7 @@ var BM = (function () {
   }
 
   /* 선택 공고 내보내기 표(PDF·Excel 공용). 관련도는 기업 조건을 넣었을 때만 */
-  var EXPORT_HEAD = ["번호", "사업명", "소관·수행기관", "분야", "지역", "모집상태", "신청기간", "마감", "지원금액", "관련도", "기업마당 원문"];
+  var EXPORT_HEAD = ["번호", "사업명", "소관·수행기관", "분야", "지역", "모집상태", "신청기간", "마감", "지원금액", "관련도", "원문 주소", "출처"];
   function exportRows(items, empty, ref) {
     return [EXPORT_HEAD].concat(items.map(function (t, i) {
       var p = t[0], s = t[1] || {};
@@ -412,7 +412,7 @@ var BM = (function () {
         p.org_jurisdiction + " / " + p.org_executing : (p.org_jurisdiction || p.org_executing || "");
       var period = p.period_start || p.period_end ? (p.period_start || "?") + " ~ " + (p.period_end || "?") : (p.period_raw || "");
       return [String(i + 1), p.program_name || "", org, p.field || "", (p.regions || []).join("·") || "지역 표시 없음", p.status || "",
-              period, deadline(p, ref).text, p.amount || "", empty ? "" : relLabel(s.grade), p.detail_url || ""];
+              period, deadline(p, ref).text, p.amount || "", empty ? "" : relLabel(s.grade), p.detail_url || "", sourceName(p)];
     }));
   }
 
@@ -430,8 +430,16 @@ var BM = (function () {
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function colName(i) { var s = ""; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; }
-  /* linkCol: 그 열의 기업마당 공고 주소(https://www.bizinfo.go.kr/…)만 클릭 가능한 하이퍼링크로(PM-064B) */
-  var LINK_OK = /^https:\/\/www\.bizinfo\.go\.kr\/[A-Za-z0-9\/._~%?=&;:+,-]*$/;
+  /* linkCol: 그 열의 공고 주소(기업마당 https://www.bizinfo.go.kr/… · K-Startup 상세 주소)만 클릭 가능한 하이퍼링크로(PM-064B, D99) */
+  var BIZ_URL = /^https:\/\/www\.bizinfo\.go\.kr\/[A-Za-z0-9\/._~%?=&;:+,-]*$/;
+  var KS_URL = /^https:\/\/www\.k-startup\.go\.kr\/web\/contents\/[A-Za-z0-9._-]+\.do\?(?:schM=[A-Za-z]{1,20}&)?pbancSn=[A-Za-z0-9_-]{1,36}$/;
+  var FF_URL = /^https:\/\/fanfandaero\.kr\/portal\/v2\/preSprtBizPbancDetail\.do\?sprtBizCd=[A-Za-z0-9_-]{1,36}$/;
+  var LINK_OK = { test: function (u) { return BIZ_URL.test(u) || KS_URL.test(u) || FF_URL.test(u); } };
+  var SRC = { kstartup: ["K-Startup", KS_URL], fanfan: ["판판대로", FF_URL] };   /* 그 밖은 기업마당 */
+  function isKs(p) { return p && p.source === "kstartup"; }
+  function isExtra(p) { return !!(p && Object.prototype.hasOwnProperty.call(SRC, p.source)); }
+  function sourceName(p) { return isExtra(p) ? SRC[p.source][0] : "기업마당"; }
+  function safeLink(p) { var u = (p && p.detail_url) || ""; return (isExtra(p) ? SRC[p.source][1] : BIZ_URL).test(u) ? u : ""; }
   function sheetLinks(rows, linkCol) {
     var out = [];
     if (linkCol === undefined || linkCol === null) return out;
@@ -510,7 +518,7 @@ var BM = (function () {
     return zip(files, enc);
   }
 
-  return { changeBadge: changeBadge, passesFlags: passesFlags, newState: newState, SIDO: SIDO, STOP: STOP, STATUS_ORDER: STATUS_ORDER, FORM_TARGET: FORM_TARGET, AGE_LIMIT: AGE_LIMIT.source,
+  return { isKs: isKs, isExtra: isExtra, sourceName: sourceName, safeLink: safeLink, changeBadge: changeBadge, passesFlags: passesFlags, newState: newState, SIDO: SIDO, STOP: STOP, STATUS_ORDER: STATUS_ORDER, FORM_TARGET: FORM_TARGET, AGE_LIMIT: AGE_LIMIT.source,
            tokens: tokens, sidoOf: sidoOf, score: score, scorePublic: scorePublic, rankPublic: rankPublic,
            rankScored: rankScored, ageNote: ageNote, daysLeft: daysLeft, deadline: deadline, sortDeadline: sortDeadline,
            relLabel: relLabel, profileEmpty: profileEmpty, quickCounts: quickCounts, quickFlags: quickFlags,
@@ -527,7 +535,6 @@ if (typeof module !== "undefined" && module.exports) {
     var $ = function (id) { return document.getElementById(id); };
     var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
     function esc(s) { return String(s === null || s === undefined ? "" : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
-    function safeUrl(u) { return /^https:\/\/www\.bizinfo\.go\.kr\/[A-Za-z0-9\/._~%?=&;:+,-]*$/.test(u || "") ? u : ""; }
     function press(id, on) { $(id).setAttribute("aria-pressed", on ? "true" : "false"); }
 
     function profile() {
@@ -564,7 +571,7 @@ if (typeof module !== "undefined" && module.exports) {
     function badge(cls, text) { return '<span class="b ' + cls + '">' + esc(text) + "</span>"; }
 
     function card(t) {
-      var p = t[0], s = t[1], url = safeUrl(p.detail_url), ch = BM.changeBadge(p, DATA), dl = BM.deadline(p, REF);
+      var p = t[0], s = t[1], url = BM.safeLink(p), ch = BM.changeBadge(p, DATA), dl = BM.deadline(p, REF);
       var org = p.org_jurisdiction && p.org_executing && p.org_jurisdiction !== p.org_executing ?
         p.org_jurisdiction + " / " + p.org_executing : (p.org_jurisdiction || p.org_executing);
       var period = p.period_start || p.period_end ? (p.period_start || "?") + " ~ " + (p.period_end || "?") : (p.period_raw || "");
@@ -577,7 +584,7 @@ if (typeof module !== "undefined" && module.exports) {
       return '<article class="card"><div class="ctop"><label class="pick"><input type="checkbox" class="pickbox" data-id="' + esc(p.pblanc_id) + '" aria-label="' + esc("선택: " + p.program_name) + '"' + on +
         '><span>선택</span></label><div class="badges">' +
         (ch ? badge(ch === "신규" ? "b-new" : "b-chg", ch) : "") + badge(dl.cls, dl.text) +
-        (p.status === "모집 예정" ? badge("b-gray", "모집 예정") : "") +
+        (p.status === "모집 예정" ? badge("b-gray", "모집 예정") : "") + (BM.isExtra(p) ? badge("b-gray", BM.sourceName(p)) : "") +
         (EMPTY ? "" : badge("b-" + s.grade, "관련도 " + BM.relLabel(s.grade))) + "</div></div>" +
         '<h3 class="title">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.program_name) + "</a>"
                                      : esc(p.program_name)) + "</h3>" +
@@ -585,7 +592,7 @@ if (typeof module !== "undefined" && module.exports) {
         (p.amount ? '<p class="amt">지원금액 <strong>' + esc(p.amount) + "</strong></p>" : "") +
         (warn.length ? '<p class="warn">' + esc(warn.join(" · ")) + "</p>" : "") +
         (p.summary ? "<details><summary>요약 보기</summary><p>" + esc(p.summary) + "</p></details>" : "") +
-        (url ? '<a class="src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">기업마당 원문 보기</a>' : "") +
+        (url ? '<a class="src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(BM.sourceName(p)) + ' 원문 보기</a>' : "") +
         "</article>";
     }
 
@@ -644,7 +651,7 @@ if (typeof module !== "undefined" && module.exports) {
     }
 
     function notices() {
-      return ["출처: 기업마당(www.bizinfo.go.kr) 공고 데이터 · 수집 " + DATA.collected_at + " · 기준일 " + REF,
+      return ["출처: 기업마당(www.bizinfo.go.kr)·K-Startup(www.k-startup.go.kr)·판판대로(fanfandaero.kr) 공고 데이터 · 수집 " + DATA.collected_at + " · 기준일 " + REF,
               "신청 자격은 판정하지 않았습니다. 공고 원문을 꼭 확인하세요.",
               EMPTY ? "" : "관련도는 입력한 기업 조건과 공고 문구의 키워드 일치 정도입니다.",
               "비영리 목적으로 만든 목록입니다. 지원금액은 공고 요약의 표기를 그대로 옮긴 것이며 총사업비일 수 있습니다."].filter(function (x) { return x; });
@@ -670,7 +677,7 @@ if (typeof module !== "undefined" && module.exports) {
 
     function exportXlsx() {
       var rows = BM.exportRows(selected(), EMPTY, REF);
-      var bytes = BM.xlsxBytes([{ name: "공고", rows: rows, linkCol: BM.EXPORT_HEAD.length - 1 }, { name: "안내", rows: notices().map(function (x) { return [x]; }) }],
+      var bytes = BM.xlsxBytes([{ name: "공고", rows: rows, linkCol: BM.EXPORT_HEAD.indexOf("원문 주소") }, { name: "안내", rows: notices().map(function (x) { return [x]; }) }],
                                function (s) { return new TextEncoder().encode(s); });
       var url = URL.createObjectURL(new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
       var a = document.createElement("a");
