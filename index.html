@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/uMgxsNraXFsowNF5W+8XSFf0P7xZLwyZwYNwzY77uY='; style-src 'sha256-v4fInTIIi98l7Eac9PXV5NhG1WtSV5bmydiFHemOaqg='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4RMVPGWZRB96MP7n+bZ5DMxGW1gTfXdWOfNovwgLLJg='; style-src 'sha256-v4fInTIIi98l7Eac9PXV5NhG1WtSV5bmydiFHemOaqg='; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
 <title>지원사업 공고 찾기</title><style>
 :root{--navy:#1b3a6b;--navy2:#10264a;--fg:#1f2937;--sub:#4b5563;--line:#e5e7eb;--line2:#d1d5db;--soon:#9a3412;--soonbg:#fff1e6;
 --red:#b91c1c;--hibg:#e8f0fb;--gray:#f3f4f6;--gray-fg:#374151;--sel:#eef3fb;color-scheme:light}
@@ -82,7 +82,7 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.head{position:static
 <body>
 <header id="top" class="top"><div class="in">
 <div><h1>지원사업 공고 찾기</h1><p>기업마당·K-Startup·판판대로 공식 데이터 · 매일 아침 7시 갱신 · <a href="./status/">운영 현황</a></p></div>
-<p><time datetime="2026-12-13T18:55:34+09:00">12월 13일 18:55</time> 수집 · 기준일 2026-12-13 · 1,209건</p>
+<p><time datetime="2026-12-14T16:37:55+09:00">12월 14일 16:37</time> 수집 · 기준일 2026-12-14 · 1,217건</p>
 </div></header>
 <div class="wrap">
 <p id="stale" class="dry" role="status" hidden></p>
@@ -108,11 +108,12 @@ aside{max-width:none;flex-basis:100%;padding:8px 16px 14px}.head{position:static
 <div class="checks"><label><input id="frel" type="checkbox" disabled>관련도 높음·보통만 보기</label></div>
 <p id="relnote" class="small" aria-live="polite">우리 회사 조건을 입력하면 쓸 수 있습니다.</p>
 <p class="privacy">입력하신 기업 정보는 이 브라우저 안에서만 쓰이며 어디로도 전송·저장되지 않습니다.</p>
-<details class="more"><summary>목록 거르기 (모집상태·마감일·분야·검색어)</summary>
+<details class="more"><summary>목록 거르기 (모집상태·마감일·분야·출처·검색어)</summary>
 <p class="hint">여기 조건에 맞지 않는 공고는 목록에서 빠지고 건수가 줄어듭니다.</p>
 <div class="fld"><label for="fstatus">모집상태</label><select id="fstatus"><option value="">전체</option><option value="모집 중">모집 중</option><option value="모집 예정">모집 예정</option><option value="상시·확인 필요">상시·확인 필요</option><option value="마감">마감</option></select></div>
 <div class="fld"><label for="fdays">마감 N일 이내(기준일부터)</label><input id="fdays" type="number" min="0" max="365" inputmode="numeric"></div>
 <div class="fld"><label for="ffield">분야</label><select id="ffield"><option value="">전체</option><option value="금융">금융</option><option value="기술">기술</option><option value="인력">인력</option><option value="수출">수출</option><option value="내수">내수</option><option value="창업">창업</option><option value="경영">경영</option><option value="기타">기타</option></select></div>
+<div class="fld"><label for="fsrc">출처</label><select id="fsrc"><option value="">전체</option><option value="bizinfo">기업마당</option><option value="kstartup">K-Startup</option><option value="fanfan">판판대로</option></select></div>
 <div class="fld"><label for="fq">검색어</label><input id="fq" placeholder="사업명·기관·요약"></div>
 <div class="checks"><label><input id="fnew" type="checkbox" disabled>신규만</label><label><input id="fsoon" type="checkbox">마감 임박만</label></div>
 <span id="newnote" class="small" hidden></span>
@@ -553,7 +554,7 @@ if (typeof module !== "undefined" && module.exports) {
     function newOnly() { return !$("fnew").disabled && $("fnew").checked === true; }
 
     function passes(p) {
-      var st = $("fstatus").value, days = $("fdays").value, fld = $("ffield").value, q = $("fq").value.trim();
+      var st = $("fstatus").value, days = $("fdays").value, fld = $("ffield").value, q = $("fq").value.trim(), src = $("fsrc").value;
       if (!BM.passesFlags(p, newOnly(), $("fsoon").checked === true, REF)) return false;
       if (st && p.status !== st) return false;
       if (days !== "") {
@@ -561,6 +562,7 @@ if (typeof module !== "undefined" && module.exports) {
         if (d === null || d < 0 || d > parseInt(days, 10)) return false;
       }
       if (fld && (p.field || "").indexOf(fld) !== 0) return false;
+      if (src && (p.source || "bizinfo") !== src) return false;
       if (q) {
         var hay = [p.program_name, p.org_jurisdiction, p.org_executing, p.summary, p.target, p.hashtags.join(" ")].join(" ");
         if (hay.toLowerCase().indexOf(q.toLowerCase()) === -1) return false;
